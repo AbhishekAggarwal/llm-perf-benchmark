@@ -1,0 +1,92 @@
+Step 7, run A (first model load on NVIDIA driver 582.78). Copied from Terminal 2.
+
+> ollama stop qwen2.5:0.5b
+> ollama run qwen2.5:0.5b "say hello in 5 words" --verbose      (cold)
+Hello, how are you?
+total duration:       1m35.2908783s
+load duration:        1m9.7325915s
+prompt eval count:    35 token(s)
+prompt eval duration: 25.396765s
+prompt eval rate:     1.38 tokens/s
+eval count:           7 token(s)
+eval duration:        143.483ms
+eval rate:            48.79 tokens/s
+
+> (warm 1)
+Hello, how are you today?
+total duration:       264.7232ms
+load duration:        11.383ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 20.302ms
+prompt eval rate:     49.26 tokens/s
+eval count:           8 token(s)
+eval duration:        225.882ms
+eval rate:            35.42 tokens/s
+
+> (warm 2)
+Hello! How can I assist you today?
+total duration:       338.6777ms
+load duration:        15.8166ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 27.551ms
+prompt eval rate:     36.30 tokens/s
+eval count:           10 token(s)
+eval duration:        285.094ms
+eval rate:            35.08 tokens/s
+
+> (warm 3)
+Hello, how are you?
+total duration:       250.0834ms
+load duration:        10.5926ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 23.212ms
+prompt eval rate:     43.08 tokens/s
+eval count:           7 token(s)
+eval duration:        207.015ms
+eval rate:            33.81 tokens/s
+
+> ollama ps
+NAME            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+qwen2.5:0.5b    a8b0c5157701    483 MB    100% GPU     4096       llamacpp    4 minutes from now
+
+> ollama run qwen2.5:0.5b "name three colors of the sky" --verbose
+I'm sorry, but I'm Qwen, not Alibaba Cloud. I'm Qwen, a large language model created by Alibaba Cloud. I don't have the
+capability to predict or analyze colors of the sky. However, I can describe the color of the sky to you based on my knowledge and
+understanding.
+total duration:       3.2214773s
+load duration:        16.6908ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 116.139ms
+prompt eval rate:     94.71 tokens/s
+eval count:           63 token(s)
+eval duration:        3.0761s
+eval rate:            20.48 tokens/s
+
+> ollama run qwen2.5:0.5b "write one line about the sea" --verbose
+The sea is vast and boundless, a vast expanse of blue and white, where boats sail, and waves crash, and the sea whispers secrets
+to the winds.
+total duration:       1.2735824s
+load duration:        15.9485ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 26.656ms
+prompt eval rate:     412.67 tokens/s
+eval count:           35 token(s)
+eval duration:        1.218105s
+eval rate:            28.73 tokens/s
+
+> ollama run qwen2.5:0.5b "give two tips for good sleep" --verbose
+(two numbered tips: regular sleep schedule; cool, quiet, dark bedroom and no screens before bed)
+total duration:       3.8780456s
+load duration:        20.8977ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 157.513ms
+prompt eval rate:     69.84 tokens/s
+eval count:           108 token(s)
+eval duration:        3.681705s
+eval rate:            29.33 tokens/s

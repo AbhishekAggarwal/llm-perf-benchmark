@@ -1,0 +1,105 @@
+Step 7, run B (after the pre-check passed). Copied from Terminal 2.
+
+> powershell -ExecutionPolicy Bypass -File .\tools\precheck.ps1
+OK   NVIDIA GeForce MX350, P8, 55, 0 MiB, 2048 MiB
+Plugged in: True  (battery 100%)
+PCIe Link State Power Management (plugged in): Off
+Free RAM: 2.3 GB of 7.8 GB
+Last device: CUDA0 (NVIDIA GeForce MX350) (0000:30:00.0) - 1627 MiB free
+PRE-CHECK PASSED
+
+> ollama stop qwen2.5:0.5b
+> ollama run qwen2.5:0.5b "say hello in 5 words" --verbose      (cold)
+Hello! How can I assist you today?
+total duration:       6.6199214s
+load duration:        5.9798029s
+prompt eval count:    35 token(s)
+prompt eval duration: 346.78ms
+prompt eval rate:     100.93 tokens/s
+eval count:           10 token(s)
+eval duration:        268.644ms
+eval rate:            37.22 tokens/s
+
+> (warm 1)
+Hello, how are you?
+total duration:       152.0096ms
+load duration:        7.5167ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 17.703ms
+prompt eval rate:     56.49 tokens/s
+eval count:           7 token(s)
+eval duration:        121.289ms
+eval rate:            57.71 tokens/s
+
+> (warm 2)
+Hello, how are you?
+total duration:       145.479ms
+load duration:        11.6334ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 16.405999ms
+prompt eval rate:     60.95 tokens/s
+eval count:           7 token(s)
+eval duration:        111.407ms
+eval rate:            62.83 tokens/s
+
+> (warm 3)
+Hello, how are you today?
+total duration:       152.7613ms
+load duration:        6.26ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 15.495ms
+prompt eval rate:     64.54 tokens/s
+eval count:           8 token(s)
+eval duration:        125.633ms
+eval rate:            63.68 tokens/s
+
+> (warm 4)
+Hello! How may I help you today?
+total duration:       235.3825ms
+load duration:        7.3273ms
+prompt eval count:    35 token(s)
+prompt eval cached:   34 token(s)
+prompt eval duration: 16.975ms
+prompt eval rate:     58.91 tokens/s
+eval count:           10 token(s)
+eval duration:        205.672ms
+eval rate:            48.62 tokens/s
+
+> ollama run qwen2.5:0.5b "name three colors of the sky" --verbose
+(readable answer, partly wrong: "Azure (Blue)", "Cyan", "Violet" with explanations)
+total duration:       3.3713757s
+load duration:        6.8453ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 24.197ms
+prompt eval rate:     454.60 tokens/s
+eval count:           158 token(s)
+eval duration:        3.335502s
+eval rate:            47.37 tokens/s
+
+> ollama run qwen2.5:0.5b "write one line about the sea" --verbose
+The sea is vast and deep, a vast ocean of boundless blue and golden waves, filled with endless mysteries and wonders.
+total duration:       509.0833ms
+load duration:        8.1305ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 22.658ms
+prompt eval rate:     485.48 tokens/s
+eval count:           26 token(s)
+eval duration:        467.995ms
+eval rate:            55.56 tokens/s
+
+> ollama run qwen2.5:0.5b "give two tips for good sleep" --verbose
+(asked for two tips, gave eight: a long answer, 346 tokens)
+total duration:       7.263247s
+load duration:        7.6345ms
+prompt eval count:    35 token(s)
+prompt eval cached:   24 token(s)
+prompt eval duration: 75.479ms
+prompt eval rate:     145.74 tokens/s
+eval count:           346 token(s)
+eval duration:        7.171963s
+eval rate:            48.24 tokens/s

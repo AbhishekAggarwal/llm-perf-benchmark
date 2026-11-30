@@ -1,0 +1,6 @@
+stream run 1  TTFB 0.032585 s  total 1.498333 s
+stream run 2  TTFB 0.034971 s  total 1.573717 s
+stream run 3  TTFB 0.040959 s  total 1.661956 s
+nostream run 1  TTFB 1.848151 s  total 1.848310 s
+nostream run 2  TTFB 1.780594 s  total 1.780733 s
+nostream run 3  TTFB 1.761018 s  total 1.761159 s

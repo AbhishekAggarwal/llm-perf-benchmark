@@ -1,0 +1,6 @@
+# Machine-specific backups written by tools/lab-mode.ps1
+tools/lab-mode-backup-*.json
+
+# Private notes and monitor smoke tests
+HANDOFF.md
+results/*smoke*/

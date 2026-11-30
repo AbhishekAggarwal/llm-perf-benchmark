@@ -1,0 +1,130 @@
+﻿
+===== Time =====
+2026-11-29T15:53:50.0421226+05:30
+
+
+===== OS and RAM =====
+
+
+Caption     : Microsoft Windows 11 Home Single Language
+Version     : 10.0.26300
+TotalRAM_GB : 7.79
+FreeRAM_GB  : 2.08
+
+
+
+
+
+===== CPU =====
+
+
+Name                      : Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+NumberOfCores             : 4
+NumberOfLogicalProcessors : 8
+MaxClockSpeed             : 1190
+CurrentClockSpeed         : 991
+
+
+
+
+
+===== RAM modules =====
+
+BankLabel   Capacity Speed ConfiguredClockSpeed
+---------   -------- ----- --------------------
+BANK 0    4294967296  4267                 3200
+BANK 2    4294967296  4267                 3200
+
+
+
+
+===== Video controllers =====
+
+Name                           DriverVersion  AdapterRAM
+----                           -------------  ----------
+Parsec Virtual Display Adapter 0.45.0.0                 
+NVIDIA GeForce MX350           32.0.15.8278   2147483648
+Intel(R) UHD Graphics          27.20.100.9316 1073741824
+
+
+
+
+===== Power (BatteryStatus 2 = plugged in) =====
+
+BatteryStatus EstimatedChargeRemaining
+------------- ------------------------
+            2                      100
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+
+
+
+
+===== nvidia-smi =====
+Sun Nov 29 15:53:52 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 582.78                 Driver Version: 582.78         CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce MX350         WDDM  |   00000000:30:00.0 Off |                  N/A |
+| N/A   67C    P8            N/A  / 5001W |     511MiB /   2048MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            6356      C   ...a\lib\ollama\llama-server.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+
+
+===== Ollama version =====
+ollama version is 0.40.19
+
+
+===== ollama list =====
+NAME            ID              SIZE      MODIFIED    
+qwen2.5:0.5b    a8b0c5157701    397 MB    2 days ago     
+qwen3.5:4b      d8b0f5e9760c    3.3 GB    3 weeks ago    
+
+
+===== ollama ps =====
+NAME            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:0.5b    a8b0c5157701    483 MB    100% GPU     4096       llamacpp    4 minutes from now    
+
+
+===== Which device Ollama loaded the model on (last 5 loads, from server.log) =====
+time=2026-11-29T15:45:40.495+05:30 level=INFO source=runner.go:405 msg="dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1" id=0 library=Vulkan compute=0.0 name=Vulkan0 description="Intel(R) UHD Graphics" pci_id=""
+time=2026-11-29T15:45:42.962+05:30 level=INFO source=types.go:32 msg="inference compute" id=0 filter_id=0 library=CUDA compute=6.1 name=CUDA0 description="NVIDIA GeForce MX350" libdirs=ollama,cuda_v12 driver=13.0 pci_id=0000:30:00.0 type=discrete total="2.0 GiB" available="1.6 GiB"
+llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce MX350) (0000:30:00.0) - 1627 MiB free
+
+
+===== OLLAMA_* settings (process and user) =====
+
+
+===== Top 15 processes by memory =====
+
+Name                       Id  MB
+----                       --  --
+llama-server             6356 568
+Memory Compression       3316 483
+claude                  15412 479
+MsMpEng                  5840 267
+claude                  11252 187
+explorer                 9852 180
+claude                  10780 172
+Taskmgr                 10936 169
+claude                   5048 161
+claude                  15716 152
+claude                  16748 150
+PhoneExperienceHost     14488 148
+claude                  16932 135
+claude                  10072 130
+StartMenuExperienceHost 13080 126
+
+
+

@@ -1,0 +1,6 @@
+GPU run 1: load 4.70 s  prefill 158.7 tok/s  decode 54.4 tok/s  out 89 tok  total 6.59 s
+GPU run 2: load 0.01 s  prefill 1,790.6 tok/s  decode 52.8 tok/s  out 89 tok  total 1.72 s
+GPU run 3: load 0.01 s  prefill 2,328.4 tok/s  decode 67.0 tok/s  out 89 tok  total 1.35 s
+CPU run 1: load 3.10 s  prefill 102.8 tok/s  decode 33.6 tok/s  out 118 tok  total 6.97 s
+CPU run 2: load 0.01 s  prefill 783.6 tok/s  decode 32.7 tok/s  out 118 tok  total 3.68 s
+CPU run 3: load 0.01 s  prefill 1,034.6 tok/s  decode 19.8 tok/s  out 118 tok  total 6.02 s
